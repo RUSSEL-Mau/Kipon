@@ -1,0 +1,481 @@
+package com.kipon.app.ui.theme
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
+import androidx.compose.material.icons.rounded.DirectionsBus
+import androidx.compose.material.icons.rounded.Restaurant
+import androidx.compose.material.icons.rounded.School
+import androidx.compose.material.icons.rounded.SportsEsports
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.kipon.app.data.engine.SeasonId
+import com.kipon.app.data.model.ExpenseCategory
+
+@Immutable
+data class SeasonalPalette(
+    val seasonId: SeasonId,
+    val isDark: Boolean,
+    val background: Color,
+    val bgGlow1: Color,
+    val bgGlow2: Color,
+    val bgGlow3: Color,
+    val cardStart: Color,
+    val cardEnd: Color,
+    val cardSubtle: Color,
+    val heroBannerStart: Color,
+    val heroBannerMid: Color,
+    val heroBannerEnd: Color,
+    val topBarBg: Color,
+    val bottomNavBg: Color,
+    val border: Color,
+    val borderSoft: Color,
+    val heroBorder: Color,
+    val topInnerHighlight: Color,
+    val heading: Color,
+    val body: Color,
+    val muted: Color,
+    val primary: Color,
+    val primaryStart: Color,
+    val primaryEnd: Color,
+    val primaryText: Color,
+    val primarySoft: Color,
+    val primarySoftBorder: Color,
+    val secondary: Color,
+    val ribbonColors: List<Color>,
+    val dialArcStart: Color,
+    val dialArcEnd: Color,
+    val dialTickLit: Color,
+    val dialMajorTick: Color,
+    val dialGlow: Color,
+    val inputBg: Color,
+    val divider: Color
+)
+
+object SeasonalPalettes {
+
+    fun forSeason(seasonId: SeasonId, isDark: Boolean): SeasonalPalette = when (seasonId) {
+        SeasonId.CHRISTMAS -> if (isDark) christmasDark else christmasLight
+        SeasonId.SPRING -> if (isDark) springDark else springLight
+        SeasonId.SUMMER -> if (isDark) summerDark else summerLight
+        SeasonId.AUTUMN -> if (isDark) autumnDark else autumnLight
+        SeasonId.WINTER -> if (isDark) winterDark else winterLight
+    }
+
+    // 1. DECEMBER FESTIVE (Christmas)
+    private val christmasDark = SeasonalPalette(
+        seasonId = SeasonId.CHRISTMAS,
+        isDark = true,
+        background = Color(0xFF0B0E16),
+        bgGlow1 = Color(0x2BE11D48),
+        bgGlow2 = Color(0x2410B981),
+        bgGlow3 = Color(0x1CF59E0B),
+        cardStart = Color(0xE8151722),
+        cardEnd = Color(0xF20D0F18),
+        cardSubtle = Color(0xCC1C1924),
+        heroBannerStart = Color(0xEB26101A),
+        heroBannerMid = Color(0xE6141723),
+        heroBannerEnd = Color(0xEB0C201A),
+        topBarBg = Color(0xE00C0E16),
+        bottomNavBg = Color(0xF20C0E16),
+        border = Color(0xFFFB7185).copy(alpha = 0.17f),
+        borderSoft = Color.White.copy(alpha = 0.085f),
+        heroBorder = Color(0xFFFB7185).copy(alpha = 0.28f),
+        topInnerHighlight = Color.White.copy(alpha = 0.11f),
+        heading = Color(0xFFFFF8F6),
+        body = Color(0xFFE7E5E4),
+        muted = Color(0xFFA8A29E),
+        primary = Color(0xFFFB7185),
+        primaryStart = Color(0xFFFDA4AF),
+        primaryEnd = Color(0xFFE11D48),
+        primaryText = Color(0xFF1C080E),
+        primarySoft = Color(0x29F43F5E),
+        primarySoftBorder = Color(0x57FB7185),
+        secondary = Color(0xFF34D399),
+        ribbonColors = listOf(Color(0xFFF43F5E), Color(0xFFFBBF24), Color(0xFF34D399)),
+        dialArcStart = Color(0xFF34D399),
+        dialArcEnd = Color(0xFFF43F5E),
+        dialTickLit = Color(0xFFFB7185),
+        dialMajorTick = Color(0xFFFEF3C7),
+        dialGlow = Color(0x38F43F5E),
+        inputBg = Color(0xFF0E101A),
+        divider = Color.White.copy(alpha = 0.08f)
+    )
+
+    private val christmasLight = SeasonalPalette(
+        seasonId = SeasonId.CHRISTMAS,
+        isDark = false,
+        background = Color(0xFFFDF7F5),
+        bgGlow1 = Color(0x1ABE123C),
+        bgGlow2 = Color(0x1A15803D),
+        bgGlow3 = Color(0x17D97706),
+        cardStart = Color(0xF2FFFFFF),
+        cardEnd = Color(0xF7FFF9F7),
+        cardSubtle = Color(0xE6FEF4F1),
+        heroBannerStart = Color(0xF2FFF5F5),
+        heroBannerMid = Color(0xEBFFFBEE),
+        heroBannerEnd = Color(0xF0F0FDF4),
+        topBarBg = Color(0xE8FFFBF9),
+        bottomNavBg = Color(0xF5FFFBF9),
+        border = Color(0xFFBE123C).copy(alpha = 0.14f),
+        borderSoft = Color(0x140F172A),
+        heroBorder = Color(0xFFBE123C).copy(alpha = 0.25f),
+        topInnerHighlight = Color.White.copy(alpha = 0.92f),
+        heading = Color(0xFF1C1917),
+        body = Color(0xFF292524),
+        muted = Color(0xFF57534E),
+        primary = Color(0xFFBE123C),
+        primaryStart = Color(0xFFE11D48),
+        primaryEnd = Color(0xFF9F1239),
+        primaryText = Color(0xFFFFFFFF),
+        primarySoft = Color(0x1ABE123C),
+        primarySoftBorder = Color(0x47BE123C),
+        secondary = Color(0xFF15803D),
+        ribbonColors = listOf(Color(0xFFBE123C), Color(0xFFD97706), Color(0xFF15803D)),
+        dialArcStart = Color(0xFF15803D),
+        dialArcEnd = Color(0xFFBE123C),
+        dialTickLit = Color(0xFFBE123C),
+        dialMajorTick = Color(0xFF881337),
+        dialGlow = Color(0x21BE123C),
+        inputBg = Color(0xFFFFFAF8),
+        divider = Color(0x1A0F172A)
+    )
+
+    // 2. SPRING BLOOM
+    private val springDark = SeasonalPalette(
+        seasonId = SeasonId.SPRING,
+        isDark = true,
+        background = Color(0xFF120D15),
+        bgGlow1 = Color(0x2EF472B6),
+        bgGlow2 = Color(0x1F34D399),
+        bgGlow3 = Color(0x1FC084FC),
+        cardStart = Color(0xE81A1420),
+        cardEnd = Color(0xF2110D16),
+        cardSubtle = Color(0xCC22182A),
+        heroBannerStart = Color(0xEB2A1222),
+        heroBannerMid = Color(0xE6181320),
+        heroBannerEnd = Color(0xEB0E221C),
+        topBarBg = Color(0xE0100C14),
+        bottomNavBg = Color(0xF2100C14),
+        border = Color(0xFFF472B6).copy(alpha = 0.18f),
+        borderSoft = Color.White.copy(alpha = 0.085f),
+        heroBorder = Color(0xFFF472B6).copy(alpha = 0.28f),
+        topInnerHighlight = Color.White.copy(alpha = 0.11f),
+        heading = Color(0xFFFDF2F8),
+        body = Color(0xFFECE2F0),
+        muted = Color(0xFFB4A2BA),
+        primary = Color(0xFFF472B6),
+        primaryStart = Color(0xFFF9A8D4),
+        primaryEnd = Color(0xFFDB2777),
+        primaryText = Color(0xFF1C0914),
+        primarySoft = Color(0x29F472B6),
+        primarySoftBorder = Color(0x57F472B6),
+        secondary = Color(0xFF34D399),
+        ribbonColors = listOf(Color(0xFFF472B6), Color(0xFFC084FC), Color(0xFF34D399)),
+        dialArcStart = Color(0xFF34D399),
+        dialArcEnd = Color(0xFFF472B6),
+        dialTickLit = Color(0xFFF472B6),
+        dialMajorTick = Color(0xFFFCE7F3),
+        dialGlow = Color(0x38F472B6),
+        inputBg = Color(0xFF140F1A),
+        divider = Color.White.copy(alpha = 0.08f)
+    )
+
+    private val springLight = SeasonalPalette(
+        seasonId = SeasonId.SPRING,
+        isDark = false,
+        background = Color(0xFFFDF7FA),
+        bgGlow1 = Color(0x1CDB2777),
+        bgGlow2 = Color(0x1A10B981),
+        bgGlow3 = Color(0x14F472B6),
+        cardStart = Color(0xF2FFFFFF),
+        cardEnd = Color(0xF7FFF8FC),
+        cardSubtle = Color(0xE6FDF2F8),
+        heroBannerStart = Color(0xF2FDF2F8),
+        heroBannerMid = Color(0xEBFFFBFD),
+        heroBannerEnd = Color(0xF0ECFDF5),
+        topBarBg = Color(0xE8FFFAFD),
+        bottomNavBg = Color(0xF5FFFAFD),
+        border = Color(0xFFDB2777).copy(alpha = 0.14f),
+        borderSoft = Color(0x140F172A),
+        heroBorder = Color(0xFFDB2777).copy(alpha = 0.25f),
+        topInnerHighlight = Color.White.copy(alpha = 0.92f),
+        heading = Color(0xFF1F1722),
+        body = Color(0xFF332638),
+        muted = Color(0xFF64536A),
+        primary = Color(0xFFDB2777),
+        primaryStart = Color(0xFFEC4899),
+        primaryEnd = Color(0xFFBE185D),
+        primaryText = Color(0xFFFFFFFF),
+        primarySoft = Color(0x1ADB2777),
+        primarySoftBorder = Color(0x47DB2777),
+        secondary = Color(0xFF059669),
+        ribbonColors = listOf(Color(0xFFEC4899), Color(0xFFF472B6), Color(0xFF10B981)),
+        dialArcStart = Color(0xFF10B981),
+        dialArcEnd = Color(0xFFDB2777),
+        dialTickLit = Color(0xFFDB2777),
+        dialMajorTick = Color(0xFF9D174D),
+        dialGlow = Color(0x1FDB2777),
+        inputBg = Color(0xFFFFFAFC),
+        divider = Color(0x1A0F172A)
+    )
+
+    // 3. SUMMER COAST
+    private val summerDark = SeasonalPalette(
+        seasonId = SeasonId.SUMMER,
+        isDark = true,
+        background = Color(0xFF08131D),
+        bgGlow1 = Color(0x330EA5E9),
+        bgGlow2 = Color(0x24FBBF24),
+        bgGlow3 = Color(0x1F14B8A6),
+        cardStart = Color(0xE80D1C2A),
+        cardEnd = Color(0xF208131E),
+        cardSubtle = Color(0xCC102334),
+        heroBannerStart = Color(0xE6241C0E),
+        heroBannerMid = Color(0xE60C2030),
+        heroBannerEnd = Color(0xEB0A242C),
+        topBarBg = Color(0xE008121D),
+        bottomNavBg = Color(0xF208121D),
+        border = Color(0xFF38BDF8).copy(alpha = 0.18f),
+        borderSoft = Color.White.copy(alpha = 0.085f),
+        heroBorder = Color(0xFF38BDF8).copy(alpha = 0.30f),
+        topInnerHighlight = Color.White.copy(alpha = 0.11f),
+        heading = Color(0xFFF0F9FF),
+        body = Color(0xFFDCEBF5),
+        muted = Color(0xFF93B2C6),
+        primary = Color(0xFF38BDF8),
+        primaryStart = Color(0xFF7DD3FC),
+        primaryEnd = Color(0xFF0284C7),
+        primaryText = Color(0xFF061523),
+        primarySoft = Color(0x2938BDF8),
+        primarySoftBorder = Color(0x5938BDF8),
+        secondary = Color(0xFFFBBF24),
+        ribbonColors = listOf(Color(0xFFFBBF24), Color(0xFF38BDF8), Color(0xFF2DD4BF)),
+        dialArcStart = Color(0xFFFBBF24),
+        dialArcEnd = Color(0xFF38BDF8),
+        dialTickLit = Color(0xFF38BDF8),
+        dialMajorTick = Color(0xFFFEF3C7),
+        dialGlow = Color(0x3D38BDF8),
+        inputBg = Color(0xFF091622),
+        divider = Color.White.copy(alpha = 0.08f)
+    )
+
+    private val summerLight = SeasonalPalette(
+        seasonId = SeasonId.SUMMER,
+        isDark = false,
+        background = Color(0xFFF4FBFE),
+        bgGlow1 = Color(0x1F0284C7),
+        bgGlow2 = Color(0x1CF59E0B),
+        bgGlow3 = Color(0x140EA5E9),
+        cardStart = Color(0xF2FFFFFF),
+        cardEnd = Color(0xF7F6FCFF),
+        cardSubtle = Color(0xE6F0F9FF),
+        heroBannerStart = Color(0xF2FFFBEB),
+        heroBannerMid = Color(0xEDF0F9FF),
+        heroBannerEnd = Color(0xF0E0F2FE),
+        topBarBg = Color(0xE8F7FCFF),
+        bottomNavBg = Color(0xF5F7FCFF),
+        border = Color(0xFF0284C7).copy(alpha = 0.15f),
+        borderSoft = Color(0x140F172A),
+        heroBorder = Color(0xFF0284C7).copy(alpha = 0.26f),
+        topInnerHighlight = Color.White.copy(alpha = 0.92f),
+        heading = Color(0xFF0C2334),
+        body = Color(0xFF1E3A4D),
+        muted = Color(0xFF476275),
+        primary = Color(0xFF0284C7),
+        primaryStart = Color(0xFF0EA5E9),
+        primaryEnd = Color(0xFF0369A1),
+        primaryText = Color(0xFFFFFFFF),
+        primarySoft = Color(0x1A0284C7),
+        primarySoftBorder = Color(0x470284C7),
+        secondary = Color(0xFFD97706),
+        ribbonColors = listOf(Color(0xFFF59E0B), Color(0xFF0EA5E9), Color(0xFF0284C7)),
+        dialArcStart = Color(0xFFF59E0B),
+        dialArcEnd = Color(0xFF0284C7),
+        dialTickLit = Color(0xFF0284C7),
+        dialMajorTick = Color(0xFF075985),
+        dialGlow = Color(0x210284C7),
+        inputBg = Color(0xFFF7FCFF),
+        divider = Color(0x1A0F172A)
+    )
+
+    // 4. AUTUMN HARVEST
+    private val autumnDark = SeasonalPalette(
+        seasonId = SeasonId.AUTUMN,
+        isDark = true,
+        background = Color(0xFF140E0A),
+        bgGlow1 = Color(0x30EA580C),
+        bgGlow2 = Color(0x24F59E0B),
+        bgGlow3 = Color(0x1FB91C1C),
+        cardStart = Color(0xE81F1610),
+        cardEnd = Color(0xF2140E0A),
+        cardSubtle = Color(0xCC271B14),
+        heroBannerStart = Color(0xEB2C180E),
+        heroBannerMid = Color(0xE620160E),
+        heroBannerEnd = Color(0xEB281210),
+        topBarBg = Color(0xE0130D09),
+        bottomNavBg = Color(0xF2130D09),
+        border = Color(0xFFFB923C).copy(alpha = 0.18f),
+        borderSoft = Color.White.copy(alpha = 0.085f),
+        heroBorder = Color(0xFFFB923C).copy(alpha = 0.29f),
+        topInnerHighlight = Color.White.copy(alpha = 0.11f),
+        heading = Color(0xFFFFF7ED),
+        body = Color(0xFFEDE0D4),
+        muted = Color(0xFFB8A396),
+        primary = Color(0xFFFB923C),
+        primaryStart = Color(0xFFFDBA74),
+        primaryEnd = Color(0xFFEA580C),
+        primaryText = Color(0xFF1C0C04),
+        primarySoft = Color(0x29FB923C),
+        primarySoftBorder = Color(0x57FB923C),
+        secondary = Color(0xFFFBBF24),
+        ribbonColors = listOf(Color(0xFFFBBF24), Color(0xFFFB923C), Color(0xFFF87171)),
+        dialArcStart = Color(0xFFFBBF24),
+        dialArcEnd = Color(0xFFFB923C),
+        dialTickLit = Color(0xFFFB923C),
+        dialMajorTick = Color(0xFFFFEDD5),
+        dialGlow = Color(0x38FB923C),
+        inputBg = Color(0xFF17100B),
+        divider = Color.White.copy(alpha = 0.08f)
+    )
+
+    private val autumnLight = SeasonalPalette(
+        seasonId = SeasonId.AUTUMN,
+        isDark = false,
+        background = Color(0xFFFDF8F2),
+        bgGlow1 = Color(0x1CC2410C),
+        bgGlow2 = Color(0x1CD97706),
+        bgGlow3 = Color(0x14B45309),
+        cardStart = Color(0xF2FFFFFF),
+        cardEnd = Color(0xF7FFFAF4),
+        cardSubtle = Color(0xE6FFF5EB),
+        heroBannerStart = Color(0xF2FFF7ED),
+        heroBannerMid = Color(0xDBFEF3C7),
+        heroBannerEnd = Color(0xF0FFF1EB),
+        topBarBg = Color(0xE8FFFBF6),
+        bottomNavBg = Color(0xF5FFFBF6),
+        border = Color(0xFFC2410C).copy(alpha = 0.15f),
+        borderSoft = Color(0x140F172A),
+        heroBorder = Color(0xFFC2410C).copy(alpha = 0.25f),
+        topInnerHighlight = Color.White.copy(alpha = 0.92f),
+        heading = Color(0xFF231812),
+        body = Color(0xFF3E2C22),
+        muted = Color(0xFF6B5346),
+        primary = Color(0xFFC2410C),
+        primaryStart = Color(0xFFEA580C),
+        primaryEnd = Color(0xFF9A3412),
+        primaryText = Color(0xFFFFFFFF),
+        primarySoft = Color(0x1AC2410C),
+        primarySoftBorder = Color(0x47C2410C),
+        secondary = Color(0xFFB45309),
+        ribbonColors = listOf(Color(0xFFD97706), Color(0xFFEA580C), Color(0xFFB91C1C)),
+        dialArcStart = Color(0xFFD97706),
+        dialArcEnd = Color(0xFFC2410C),
+        dialTickLit = Color(0xFFC2410C),
+        dialMajorTick = Color(0xFF7C2D12),
+        dialGlow = Color(0x21C2410C),
+        inputBg = Color(0xFFFFFBF7),
+        divider = Color(0x1A0F172A)
+    )
+
+    // 5. WINTER CLARITY
+    private val winterDark = SeasonalPalette(
+        seasonId = SeasonId.WINTER,
+        isDark = true,
+        background = Color(0xFF070D19),
+        bgGlow1 = Color(0x2E38BDF8),
+        bgGlow2 = Color(0x1F2DD4BF),
+        bgGlow3 = Color(0x24818CF8),
+        cardStart = Color(0xE80E182A),
+        cardEnd = Color(0xF209101E),
+        cardSubtle = Color(0xCC121E34),
+        heroBannerStart = Color(0xEB0C1A30),
+        heroBannerMid = Color(0xE00B2230),
+        heroBannerEnd = Color(0xEB131630),
+        topBarBg = Color(0xE0080F1C),
+        bottomNavBg = Color(0xF2080F1C),
+        border = Color(0xFF7DD3FC).copy(alpha = 0.15f),
+        borderSoft = Color.White.copy(alpha = 0.08f),
+        heroBorder = Color(0xFF38BDF8).copy(alpha = 0.28f),
+        topInnerHighlight = Color.White.copy(alpha = 0.11f),
+        heading = Color(0xFFF0F9FF),
+        body = Color(0xFFDBEAFE),
+        muted = Color(0xFF94A3B8),
+        primary = Color(0xFF38BDF8),
+        primaryStart = Color(0xFF7DD3FC),
+        primaryEnd = Color(0xFF0EA5E9),
+        primaryText = Color(0xFF06131F),
+        primarySoft = Color(0x2638BDF8),
+        primarySoftBorder = Color(0x577DD3FC),
+        secondary = Color(0xFF2DD4BF),
+        ribbonColors = listOf(Color(0xFF2DD4BF), Color(0xFF38BDF8), Color(0xFF818CF8)),
+        dialArcStart = Color(0xFF22D3EE),
+        dialArcEnd = Color(0xFF818CF8),
+        dialTickLit = Color(0xFF38BDF8),
+        dialMajorTick = Color(0xFFE0F2FE),
+        dialGlow = Color(0x3B38BDF8),
+        inputBg = Color(0xFF0A1221),
+        divider = Color.White.copy(alpha = 0.08f)
+    )
+
+    private val winterLight = SeasonalPalette(
+        seasonId = SeasonId.WINTER,
+        isDark = false,
+        background = Color(0xFFF3F8FE),
+        bgGlow1 = Color(0x1C2563EB),
+        bgGlow2 = Color(0x1A06B6D4),
+        bgGlow3 = Color(0x146366F1),
+        cardStart = Color(0xF2FFFFFF),
+        cardEnd = Color(0xF7F4F9FF),
+        cardSubtle = Color(0xE6F0F6FE),
+        heroBannerStart = Color(0xF0EFF6FF),
+        heroBannerMid = Color(0xE6ECFEFF),
+        heroBannerEnd = Color(0xF0EEF2FF),
+        topBarBg = Color(0xE8F8FBFF),
+        bottomNavBg = Color(0xF5F8FBFF),
+        border = Color(0xFF1E40AF).copy(alpha = 0.13f),
+        borderSoft = Color(0x140F172A),
+        heroBorder = Color(0xFF2563EB).copy(alpha = 0.24f),
+        topInnerHighlight = Color.White.copy(alpha = 0.92f),
+        heading = Color(0xFF0F172A),
+        body = Color(0xFF1E293B),
+        muted = Color(0xFF475569),
+        primary = Color(0xFF2563EB),
+        primaryStart = Color(0xFF3B82F6),
+        primaryEnd = Color(0xFF1D4ED8),
+        primaryText = Color(0xFFFFFFFF),
+        primarySoft = Color(0x1A2563EB),
+        primarySoftBorder = Color(0x472563EB),
+        secondary = Color(0xFF0284C7),
+        ribbonColors = listOf(Color(0xFF0284C7), Color(0xFF3B82F6), Color(0xFF6366F1)),
+        dialArcStart = Color(0xFF0284C7),
+        dialArcEnd = Color(0xFF4F46E5),
+        dialTickLit = Color(0xFF2563EB),
+        dialMajorTick = Color(0xFF1E3A8A),
+        dialGlow = Color(0x1F2563EB),
+        inputBg = Color(0xFFF7FAFF),
+        divider = Color(0x1A0F172A)
+    )
+}
+
+data class CategoryVisualToken(
+    val color: Color,
+    val icon: ImageVector
+)
+
+object CategoryVisuals {
+    fun forCategory(category: ExpenseCategory): CategoryVisualToken = when (category) {
+        ExpenseCategory.FOOD -> CategoryVisualToken(Color(0xFFF59E0B), Icons.Rounded.Restaurant)
+        ExpenseCategory.COMMUTE -> CategoryVisualToken(Color(0xFF0EA5E9), Icons.Rounded.DirectionsBus)
+        ExpenseCategory.BILLS -> CategoryVisualToken(Color(0xFFF43F5E), Icons.AutoMirrored.Rounded.ReceiptLong)
+        ExpenseCategory.SCHOOL -> CategoryVisualToken(Color(0xFF8B5CF6), Icons.Rounded.School)
+        ExpenseCategory.LEISURE -> CategoryVisualToken(Color(0xFF10B981), Icons.Rounded.SportsEsports)
+    }
+
+    val mintStatus = Color(0xFF34D399)
+    val mintStatusLight = Color(0xFF059669)
+    val amberStatus = Color(0xFFF59E0B)
+    val amberStatusLight = Color(0xFFD97706)
+    val roseStatus = Color(0xFFF43F5E)
+    val roseStatusLight = Color(0xFFE11D48)
+}

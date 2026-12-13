@@ -1,0 +1,5 @@
+# Copy this file to local.properties (which is excluded from git)
+# Point sdk.dir to your Android SDK location and optionally add your Gemini API key.
+# Never commit local.properties or hardcode API keys in source files!
+sdk.dir=C\:\\Users\\YourName\\AppData\\Local\\Android\\Sdk
+GEMINI_API_KEY=
